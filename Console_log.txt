@@ -1,0 +1,101 @@
+PS C:\Users\User\Projects\GitR_A\L2> git init
+Initialized empty Git repository in C:/Users/User/Projects/GitR_A/L2/.git/
+PS C:\Users\User\Projects\GitR_A\L2> git status
+On branch master
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+PS C:\Users\User\Projects\GitR_A\L2> echo "Початковий текст для лабораторної роботи 2 (гілки)." > branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> type branch.txt
+Початковий текст для лабораторної роботи 2 (гілки).
+PS C:\Users\User\Projects\GitR_A\L2> git add branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git commit -m "Initial commit with branch.txt for lab2"
+[master (root-commit) 7b51e70] Initial commit with branch.txt for lab2
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git status
+On branch master
+nothing to commit, working tree clean
+PS C:\Users\User\Projects\GitR_A\L2> git log --oneline
+7b51e70 (HEAD -> master) Initial commit with branch.txt for lab2
+PS C:\Users\User\Projects\GitR_A\L2> git checkout -b feature-branch
+Switched to a new branch 'feature-branch'
+PS C:\Users\User\Projects\GitR_A\L2> git branch
+* feature-branch
+  master
+PS C:\Users\User\Projects\GitR_A\L2> echo "Текст з гілки feature-branch (лаба 2)." > branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> type branch.txt
+Текст з гілки feature-branch (лаба 2).
+PS C:\Users\User\Projects\GitR_A\L2> git add branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git commit -m "Update branch.txt in feature-branch"
+[feature-branch 201d01c] Update branch.txt in feature-branch
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+PS C:\Users\User\Projects\GitR_A\L2> git checkout master
+Switched to branch 'master'
+PS C:\Users\User\Projects\GitR_A\L2> type branch.txt
+Початковий текст для лабораторної роботи 2 (гілки).
+PS C:\Users\User\Projects\GitR_A\L2> git merge feature-branch
+Updating 7b51e70..201d01c
+Fast-forward
+ branch.txt | Bin 108 -> 82 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+PS C:\Users\User\Projects\GitR_A\L2> git status
+On branch master
+nothing to commit, working tree clean
+PS C:\Users\User\Projects\GitR_A\L2> git log --oneline --graph --all
+* 201d01c (HEAD -> master, feature-branch) Update branch.txt in feature-branch
+* 7b51e70 Initial commit with branch.txt for lab2
+PS C:\Users\User\Projects\GitR_A\L2> git checkout feature-branch
+Switched to branch 'feature-branch'
+PS C:\Users\User\Projects\GitR_A\L2> echo "Версія файлу з гілки feature-branch (конфлікт)." > branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git commit -am "Change branch.txt in feature-branch (for conflict)"
+[feature-branch 2cbcf46] Change branch.txt in feature-branch (for conflict)
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+PS C:\Users\User\Projects\GitR_A\L2> git checkout master
+Switched to branch 'master'
+PS C:\Users\User\Projects\GitR_A\L2> echo "Версія файлу з гілки master (конфлікт)." > branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git commit -am "Change branch.txt in master (for conflict)"
+[master 575e53d] Change branch.txt in master (for conflict)
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+PS C:\Users\User\Projects\GitR_A\L2> git merge feature-branch
+warning: Cannot merge binary files: branch.txt (HEAD vs. feature-branch)
+Auto-merging branch.txt
+CONFLICT (content): Merge conflict in branch.txt
+Automatic merge failed; fix conflicts and then commit the result.
+PS C:\Users\User\Projects\GitR_A\L2> code branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git add branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git commit -m "Resolve merge conflict between master and feature-branch in branch.txt"
+[master f4b7a68] Resolve merge conflict between master and feature-branch in branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git status
+On branch master
+nothing to commit, working tree clean
+PS C:\Users\User\Projects\GitR_A\L2> git log --oneline --graph --all
+*   f4b7a68 (HEAD -> master) Resolve merge conflict between master and feature-branch in branch.txt
+|\
+| * 2cbcf46 (feature-branch) Change branch.txt in feature-branch (for conflict)
+* | 575e53d Change branch.txt in master (for conflict)
+|/
+* 201d01c Update branch.txt in feature-branch
+* 7b51e70 Initial commit with branch.txt for lab2
+PS C:\Users\User\Projects\GitR_A\L2> type branch.txt
+Версія файлу з гілки master (конфлікт).
+PS C:\Users\User\Projects\GitR_A\L2> git add branch.txt
+PS C:\Users\User\Projects\GitR_A\L2> git commit -m "Resolve merge conflict between master and feature-branch in branch.txt"
+[master 580392b] Resolve merge conflict between master and feature-branch in branch.txt
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+PS C:\Users\User\Projects\GitR_A\L2> git status
+On branch master
+nothing to commit, working tree clean
+PS C:\Users\User\Projects\GitR_A\L2> git log --oneline --graph --all
+* 580392b (HEAD -> master) Resolve merge conflict between master and feature-branch in branch.txt
+*   f4b7a68 Resolve merge conflict between master and feature-branch in branch.txt
+|\
+| * 2cbcf46 (feature-branch) Change branch.txt in feature-branch (for conflict)
+* | 575e53d Change branch.txt in master (for conflict)
+|/
+* 201d01c Update branch.txt in feature-branch
+* 7b51e70 Initial commit with branch.txt for lab2
+PS C:\Users\User\Projects\GitR_A\L2> type branch.txt
+Об’єднана версія файлу з гілок master та feature-branch (лаба 2).
+PS C:\Users\User\Projects\GitR_A\L2> 
